@@ -1,0 +1,32 @@
+services:
+  openclaw:
+    image: ghcr.io/openclaw/openclaw:latest
+    container_name: openclaw
+    restart: unless-stopped
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - TG_BOT=${TG_BOT}
+      - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN}
+    ports:
+      - "127.0.0.1:18789:18789"
+    volumes:
+      - openclaw-config:/home/node/.openclaw
+      - openclaw-workspace:/home/node/.openclaw/workspace
+
+  openclaw-cli:
+    image: ghcr.io/openclaw/openclaw:latest
+    profiles: ["cli"]
+    entrypoint: ["openclaw"]
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - TG_BOT=${TG_BOT}
+      - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN}
+    stdin_open: true
+    tty: true
+    volumes:
+      - openclaw-config:/home/node/.openclaw
+      - openclaw-workspace:/home/node/.openclaw/workspace
+
+volumes:
+  openclaw-config:
+  openclaw-workspace:
